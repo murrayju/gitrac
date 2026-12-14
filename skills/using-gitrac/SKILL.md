@@ -46,6 +46,19 @@ gitrac update                                # update to the latest release (--c
 
 **From source (if working in the gitrac repo itself):** use `./gitrac <command>` instead of `gitrac`.
 
+**This skill ships inside the gitrac binary**, so the copy you install always matches your CLI. Install or refresh it with:
+
+```bash
+curl -fsSL https://get.gitrac.dev | bash     # if gitrac is not installed yet
+gitrac skill                 # asks where: this project or all projects, .agents/skills or .claude/skills
+gitrac skill --project       # this repo's .agents/skills/ (add --tool claude for .claude/skills)
+gitrac skill --user          # ~/.agents/skills/ for every project
+gitrac skill --path <dir>    # any skills directory: <dir>/using-gitrac/SKILL.md
+gitrac skill --print         # just print SKILL.md (byte-identical), e.g. to paste into a harness config
+```
+
+An existing copy that differs (for example one from an older gitrac) needs `--force`, or answer yes when the menu asks. The skill is a project file: gitrac does not commit it for you.
+
 ## Quick Reference
 
 | Command | Description |
@@ -75,6 +88,7 @@ gitrac update                                # update to the latest release (--c
 | `gitrac edit <id> -s todo` | Update status. Changing the status or assignee of an issue someone else holds (here, in another worktree or on another branch) is exit 3 (`already_claimed`); `--force` overrides. Other fields (`-t`, `-p`, `-l`, `-d`) are always fine |
 | `gitrac edit <id> -d "text"` | Replace the description (or `--description-file <path\|->`). Values equal to the current ones are a no-op (exit 0, no write/commit, note on stderr); no flags at all is exit 2 |
 | `gitrac install-merge-driver` | Once per clone: issue-aware `git merge`/`rebase` for `.issues/` (`init` does it too); also commits `.issues/.gitignore` (ignores web UI `drafts/`) if missing |
+| `gitrac skill` | Install this skill where your agent reads skills: no flags asks (this project or all projects, `.agents/skills` or `.claude/skills`); `--project` / `--user` / `--tool agents,claude` / `--path <dir>` name it; `--print` just prints it; an installed copy that differs needs `--force`. It is a project file: gitrac does not commit it |
 | `gitrac ls -o json` | Machine-readable output |
 | `gitrac ls --mine` | Issues assigned to you |
 | `gitrac ls --elsewhere` | Also list issues that exist only in another worktree or on an unmerged branch |

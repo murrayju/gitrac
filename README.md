@@ -278,6 +278,7 @@ The server binds to `127.0.0.1` by default and rejects cross-origin and DNS-rebi
 | `serve` | Start the web UI (the default when no command is given): first free port from 3000 unless `-p`, opens a browser unless `-n` / `--no-open` |
 | `install-merge-driver` | Set up issue-aware git merges in a clone (also adds `.issues/.gitignore` for drafts if missing) |
 | `update` / `upgrade` | Update gitrac to the latest release, the way it was installed (binary or npm/pnpm/bun/yarn). `--check` only reports |
+| `skill` | Install the bundled `using-gitrac` agent skill, or print it: no flags asks where (`--project`, `--user`, `--tool agents,claude`, `--path <dir>`, `--force`); `--print` writes `SKILL.md` to stdout |
 
 **Global flags:**
 - `-o json|yaml`: machine-readable output.
@@ -311,7 +312,7 @@ gitrac was built for (and largely *by*) coding agents. Its own backlog in [`.iss
 
 ### 1. Teach your agents the workflow
 
-- Copy [`skills/using-gitrac/`](skills/using-gitrac/SKILL.md) into your agent's skills directory (e.g. `~/.claude/skills/`, `.agents/skills/`). It covers claiming, atomic closes, structured output, exit codes and the worktree workflow.
+- Install the bundled skill: `gitrac skill` asks where (this project or all projects, `.agents/skills` or `.claude/skills`), or name it: `gitrac skill --project`, `gitrac skill --user`, `gitrac skill --path <dir>`. `gitrac skill --print` prints the skill if your harness wants it inline. The skill ships inside the gitrac binary, so it always matches your CLI — re-run it after `gitrac update` to refresh an older copy (`--force`, or answer yes to the prompt). It covers claiming, atomic closes, structured output, exit codes and the worktree workflow; the source is [`skills/using-gitrac/SKILL.md`](skills/using-gitrac/SKILL.md).
 - Add a short note to your project's `AGENTS.md` / `CLAUDE.md`:
 
   ```markdown

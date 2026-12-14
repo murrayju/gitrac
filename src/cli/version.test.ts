@@ -48,6 +48,10 @@ describe('--version', () => {
     const dir = await mkdtemp(join(tmpdir(), 'gitrac-version-'));
     try {
       await cp(join(repoRoot, 'src'), join(dir, 'src'), { recursive: true });
+      // The CLI imports the agent skill it ships (`src/cli/skill-content.ts`).
+      await cp(join(repoRoot, 'skills'), join(dir, 'skills'), {
+        recursive: true,
+      });
       await cp(join(repoRoot, 'index.ts'), join(dir, 'index.ts'));
       await symlink(
         join(repoRoot, 'node_modules'),

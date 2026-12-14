@@ -26,6 +26,7 @@ import {
   runServe,
 } from './commands/serve.ts';
 import { registerShowCommand } from './commands/show.ts';
+import { registerSkillCommand } from './commands/skill.ts';
 import { registerUnclaimCommand } from './commands/unclaim.ts';
 import { registerUpdateCommand } from './commands/update.ts';
 import { reportError, scanErrorOptions } from './errors.ts';
@@ -83,6 +84,7 @@ export function createProgram(): Command {
   registerCommitCommand(program);
   registerReopenCommand(program);
   registerClaimCommand(program);
+  registerSkillCommand(program);
   registerUnclaimCommand(program);
   registerReviewCommand(program);
   registerLinkCommands(program);
