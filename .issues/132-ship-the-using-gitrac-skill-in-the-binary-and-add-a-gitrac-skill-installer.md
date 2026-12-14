@@ -1,14 +1,14 @@
 ---
 id: 132
 title: Ship the using-gitrac skill in the binary and add a 'gitrac skill' installer
-status: backlog
+status: in_progress
 priority: medium
-assignee: ''
+assignee: justin@murr.me
 labels:
   - enhancement
 created: '2026-12-14T15:59:24.059Z'
 createdBy: Justin Murray
-updated: '2026-12-14T15:59:24.059Z'
+updated: '2026-12-14T15:59:24.403Z'
 ---
 
 Projects can only get the agent skill by copying `skills/using-gitrac/SKILL.md` out of the gitrac repo by hand (README "Teach your agents the workflow"), so installed copies silently drift from the CLI they describe. The binary already embeds `dist/ui` (scripts/build.ts); embed the skill the same way and add a command to install/refresh it.
